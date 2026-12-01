@@ -12,20 +12,19 @@ namespace Toolbox.Utilities
     }
     public class FileReader
     {
-        private const string INPUTPATH = "E:\\Dev\\ProjetsVisual\\AdventOfCode2025\\AdventOfCode2025\\Ressources\\Input\\";
         private string _fileName;
         StreamReader _stream;
         bool _verbose = false;
 
         public bool EndOfStream => _stream.EndOfStream;
 
-        public FileReader(string fileName, bool verbose = false)
+        public FileReader(string path, string fileName, bool verbose = false)
         {
             _fileName = fileName;
             _verbose = verbose;
-            string path = Path.Combine(INPUTPATH, _fileName);
-            if (_verbose) Console.WriteLine($"Reading file : {path}");
-            _stream = new StreamReader(path);
+            string pathFile = Path.Combine(path, _fileName);
+            if (_verbose) Console.WriteLine($"Reading file : {pathFile}");
+            _stream = new StreamReader(pathFile);
         }
         public void Close()
         {
