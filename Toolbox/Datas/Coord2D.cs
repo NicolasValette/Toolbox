@@ -28,6 +28,22 @@ namespace Toolbox.Datas
         {
             return (!(a.X.Equals(b.X)) || !(a.Y.Equals(b.Y)));
         }
+        public static T Distance(Coord2D<T> a, Coord2D<T> b)
+        {
+            dynamic dx = a.X;
+            dynamic dy = a.Y;
+            dynamic bx = b.X;
+            dynamic by = b.Y;
+            return (T)Math.Sqrt((dx - bx) * (dx - bx) + (dy - by) * (dy - by));
+        }
+        public static T SquareDistance(Coord2D<T> a, Coord2D<T> b)
+        {
+            dynamic dx = a.X;
+            dynamic dy = a.Y;
+            dynamic bx = b.X;
+            dynamic by = b.Y;
+            return (T)((dx - bx) * (dx - bx) + (dy - by) * (dy - by));
+        }
         public override bool Equals(object obj)
         {
             return this == (obj as Coord2D<T>);
