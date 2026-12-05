@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Toolbox.Datas;
 
 namespace Toolbox.Utilities
@@ -100,6 +98,25 @@ namespace Toolbox.Utilities
         public static Coord2D<float> GetMiddle(Coord2D<float> pointA, Coord2D<float> pointB)
         {
             return new Coord2D<float>((pointA.X + pointB.X) / 2, (pointA.Y + pointB.Y) / 2);
+        }
+
+        /// <summary>
+        /// Convert given number in base 10 to it's representation in base 8
+        /// </summary>
+        /// <param name="decimalNumber">The number in base 10</param>
+        /// <returns>The number in base 8</returns>
+        public static long ConvertDecimalToBase8(long decimalNumber)
+        {
+            long base8Number = 0;
+            long placeValue = 1;
+            while (decimalNumber > 0)
+            {
+                long remainder = decimalNumber % 8;
+                base8Number += remainder * placeValue;
+                decimalNumber /= 8;
+                placeValue *= 10;
+            }
+            return base8Number;
         }
     }
     

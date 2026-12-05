@@ -30,11 +30,19 @@ namespace Toolbox.Utilities
         {
             _stream.Close();
         }
+        /// <summary>
+        /// Read the next line of the file
+        /// </summary>
+        /// <returns>string of the readed line</returns>
         public string Read()
         {
             return _stream.ReadLine();
         }
 
+        /// <summary>
+        /// Read all the file
+        /// </summary>
+        /// <returns>list of strings</returns>
         public List<string> ReadAndSplitInto2DList()
         {
             List<string> finalList = new List<string>();
