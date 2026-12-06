@@ -227,20 +227,68 @@ namespace Toolbox.Datas
 
             return visited.Count;
         }
+        public long ShortestPathBFS(T startingNode, T targetNode)
+        {
+            var visited = new HashSet<string>();
+            var queue = new Queue<(T Node, int Distance)>();
+            queue.Enqueue((startingNode,0));
+
+            while (queue.Count > 0)
+            {
+                var (current,distance) = queue.Dequeue();
+
+                if (!visited.Add(current.ToString()))
+                {
+                    continue;
+                }
+
+                foreach (var connection in _edges[current.ToString()])
+                {
+                    if (connection.ToString() == targetNode.ToString())
+                    {
+                        return distance + 1;
+                    }
+                    queue.Enqueue((connection, distance+1));
+                }
+            }
+
+            return -1;
+        }
 
         public List<T> GetNeighbourAdDist(T startingNode, int dist)
         {
-            if (dist == 1)
-                return _edges[startingNode.ToString()].ToList();
+            if (dist < 0 || !_edges.ContainsKey(startingNode.ToString()))
+                return new List<T>();
 
-            List<T> neighbours = new List<T>();
-            foreach (var neighbour in _edges[startingNode.ToString()])
+            if (dist == 0)
+                return new List<T> { startingNode };
+
+            var visited = new HashSet<T> { startingNode };
+            var currentDepth = new List<T> { startingNode };
+
+            for (int i = 1; i<=dist; i++)
             {
-                neighbours.AddRange(GetNeighbourAdDist(neighbour, dist - 1));
-                neighbours = neighbours.Distinct().ToList();
+                var nextDepth = new List<T>();
+                foreach (var node in currentDepth)
+                {
+                    if (!_edges.TryGetValue(node.ToString(), out var adjacentNodes))
+                        continue;
+
+                    foreach (var neighbour in adjacentNodes)
+                    {
+                        if (visited.Add(neighbour))
+                        {
+                            nextDepth.Add(neighbour);
+                        }
+                    }
+                }
+                currentDepth = nextDepth;
+                if (currentDepth.Count == 0)
+                    break;
             }
 
-            return neighbours;
+
+            return currentDepth;
             
         }
         
