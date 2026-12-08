@@ -7,7 +7,7 @@ namespace Toolbox.AdventOfCode
     interface ISolver
     {
        // void ReadInputFile(bool isSample = false);
-        long GetSolution1Star();
-        long GetSolution2Star();
+        string GetSolution1Star();
+        string GetSolution2Star();
     }
 }

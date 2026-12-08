@@ -8,22 +8,22 @@ namespace Toolbox.AdventOfCode
     {
         protected string _input ="";
         protected bool _verbose;
-        public virtual long GetSolution1Star()
+        public virtual string GetSolution1Star()
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Not Implemented");
             Console.ResetColor();
-            return -1;
+            return "None";
         }
 
 
 
-        public virtual long GetSolution2Star()
+        public virtual string GetSolution2Star()
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("Not Implemented");
             Console.ResetColor();
-            return -1;
+            return "None";
         }
 
 
